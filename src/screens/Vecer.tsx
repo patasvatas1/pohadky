@@ -5,7 +5,7 @@ import { Volby } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
 import { minuty, POHADKY, pocetPohadek } from '../lib/knihovna.ts'
 import { VEKY, VEK_POPIS, type Vek } from '../lib/pohadka.ts'
-import { cas, usePrehravac, zastav } from '../lib/prehravac.ts'
+import { cas, pustPohadky, usePrehravac, zastav } from '../lib/prehravac.ts'
 import { dalsiMimo, navrhniVecer, vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import { ZVUKY, type ZvukId } from '../lib/zvuky.ts'
 
@@ -39,6 +39,12 @@ export function Vecer() {
     setVyrazene((v) => [...v, id])
     zmenNastaveni({ vecer: { ...vecer, ids: vecer.ids.map((x) => (x === id ? nova.id : x)) } })
   }
+  const nahrane = seznam.filter((p) => zbyva.includes(p.id) && stav(p.id).nahravka?.cela)
+  const pustNahrane = () => {
+    pustPohadky(nahrane.map((p) => ({ id: p.id, nazev: p.nazev, sekund: stav(p.id).nahravka!.sekund })), n.zvukPoUsnuti ? { zvuk: n.zvukPoUsnuti, minut: n.minutZvuku } : undefined)
+    try { sessionStorage.removeItem('spi-odkud') } catch { /* nevadí */ }
+    location.hash = '#/spi'
+  }
   const jeCoMenit = !!dalsiMimo(kandidati(n.vek), stav, vecer.ids)
 
   return (
@@ -52,7 +58,7 @@ export function Vecer() {
             <li key={p.id} className={hotova ? 'hotova' : undefined}>
               <a href={`#/cteni/${p.id}`}>
                 <Obrazek jmeno={p.ikona} />
-                <span><strong>{p.nazev}</strong><small>{hotova ? 'dočteno' : stav(p.id).misto ? 'rozečtená' : minuty(p.minut)}</small></span>
+                <span><strong>{p.nazev}</strong><small>{hotova ? 'dočteno' : stav(p.id).misto ? 'rozečtená' : minuty(p.minut)}{stav(p.id).nahravka?.cela && ', nahraná'}</small></span>
               </a>
               {hotova ? <span className="kulate"><Ikona jmeno="fajfka" /></span>
                 : jeCoMenit && <button className="kulate" aria-label={`Vyměnit: ${p.nazev}`} onClick={() => vymen(p.id)}><Ikona jmeno="vymenit" /></button>}
@@ -62,6 +68,7 @@ export function Vecer() {
       </ol>
       {zbyva.length ? <a className="hlavni" href={`#/cteni/${zbyva[0]}`}>{zacalo ? 'Pokračovat' : 'Začít číst'}</a>
         : <button className="hlavni" onClick={() => navrhni(n.pocetVecer)}>Navrhnout další</button>}
+      {nahrane.length > 0 && <button className="vedlejsi hlasem" onClick={pustNahrane}><Ikona jmeno="mikrofon" />Pustit mým hlasem ({nahrane.length})</button>}
       <section className="karta-text">
         <h3>Pro koho</h3>
         <Volby<Vek | ''> popis="Věk" hodnota={n.vek ?? ''} zmen={(v) => navrhni(n.pocetVecer, v || null)}
@@ -81,7 +88,7 @@ export function Vecer() {
 
 /** Tmavá obrazovka po „Už spí“. Displej tu nedržíme, telefon ho zhasne sám. */
 export function Spi() {
-  const { zvuk, zbyva } = usePrehravac()
+  const { aktivni, nazev, zbyva } = usePrehravac()
   const { noc } = useData()
   const [odkud] = useState(() => sessionStorage.getItem('spi-odkud') ?? '')
   useEffect(() => {
@@ -94,7 +101,7 @@ export function Spi() {
     <main className="spi">
       <p>Dobrou noc</p>
       <small>Telefon můžete zamknout.</small>
-      {zvuk && <button onClick={zastav}>{ZVUKY.find((z) => z.id === zvuk)!.nazev} {cas(zbyva)} · zastavit</button>}
+      {aktivni && <button onClick={zastav}>{nazev} {cas(zbyva)} · zastavit</button>}
       {odkud && <a href={`#/cteni/${odkud}`}>Ještě nespí, číst dál</a>}
       <a href="#/">Do knihovny</a>
     </main>

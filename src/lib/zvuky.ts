@@ -143,6 +143,12 @@ const VYROBA: Record<ZvukId, () => Float32Array> = {
   },
 }
 
+/** Krátké ticho, viz přehrávač. */
+export const ticho = (sekund: number) => {
+  const n = Math.round(sekund * VZORKU)
+  return new Blob([hlavicka(n), new Int16Array(n)], { type: 'audio/wav' })
+}
+
 const hotove = new Map<ZvukId, Float32Array>()
 export function smycka(id: ZvukId): Float32Array {
   let x = hotove.get(id)

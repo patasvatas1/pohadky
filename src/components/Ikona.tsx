@@ -12,6 +12,8 @@ const CESTY = {
   stop: <rect x="6.500" y="6.500" width="11" height="11" rx="1" />,
   vymenit: <path d="M4 9h14l-3.500-3.500M20 15H6l3.500 3.500" />,
   hvezda: <path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800Z" />,
+  mikrofon: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" /></>,
+  kos: <path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5" />,
   sdilet: <path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2" />,
   pridat: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></>,
 }

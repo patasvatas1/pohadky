@@ -6,7 +6,8 @@ import { useData } from '../lib/data.tsx'
 import { useNezhasinat } from '../lib/displej.ts'
 import { minuty, POHADKY } from '../lib/knihovna.ts'
 import { hvezdicek, kolikrat, MEDAILE, slovoHvezdicek } from '../lib/odmeny.ts'
-import { hrajeZvuk, pust } from '../lib/prehravac.ts'
+import { umiNahravat, useNahravani } from '../lib/nahravani.ts'
+import { cas, hrajeZvuk, pust, pustPohadky, usePrehravac, zastav } from '../lib/prehravac.ts'
 import { dalsiMimo, vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import type { Pohadka } from '../lib/pohadka.ts'
 import { Samolepka } from '../components/Obrazek.tsx'
@@ -32,6 +33,20 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
   const pripraveno = useRef(false)
   const dokonceno = useRef(false)
   const casovac = useRef(0)
+
+  const nahravka = s.nahravka
+  const nahr = useNahravani(p.id, !!nahravka?.cela, () => dokonceno.current, (info) => zmenStav(p.id, { nahravka: info }))
+  const nahrava = nahr.faze === 'nahrava' || nahr.faze === 'pauza'
+  const prehravac = usePrehravac()
+  const slysimSebe = prehravac.aktivni && prehravac.pohadka === p.id
+  const [prepsat, setPrepsat] = useState(false)
+  // Po dočtení se nahrávka po chvilce uloží sama, kdyby na ni v noci nikdo nemyslel.
+  const { stop: ulozNahravani } = nahr
+  useEffect(() => {
+    if (!docteno || !nahrava) return
+    const t = setTimeout(() => void ulozNahravani(), 20000)
+    return () => clearTimeout(t)
+  }, [docteno, nahrava, ulozNahravani])
 
   const vyska = () => document.querySelector('.cteni-hlavicka')!.getBoundingClientRect().bottom
   const odstavce = () => [...clanek.current!.querySelectorAll<HTMLElement>('p[data-i]')]
@@ -131,6 +146,14 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
       <article ref={clanek} style={{ fontSize: n.pismo, lineHeight: n.radkovani }}>
         <h1>{p.nazev}</h1>
         {!drziDisplej && <p className="pozn">Displej může během čtení zhasnout. Pomůže novější iOS, nebo v telefonu Nastavení → Displej a jas → Uzamčení displeje.</p>}
+        {umiNahravat() && !nahrava && (
+          <div className="hlas">
+            <button className="cip" disabled={nahr.faze !== 'nic'} onClick={() => (nahravka?.cela ? setPrepsat(true) : void nahr.start())}><Ikona jmeno="mikrofon" />{nahravka ? 'Nahrát znovu' : 'Nahrávat'}</button>
+            {nahravka && <button className="cip" onClick={() => (slysimSebe ? zastav() : pustPohadky([{ id: p.id, nazev: p.nazev, sekund: nahravka.sekund }]))}>
+              <Ikona jmeno={slysimSebe ? 'stop' : 'hrat'} plna />{slysimSebe ? `Zastavit ${cas(prehravac.zbyva)}` : `Poslechnout ${cas(nahravka.sekund)}`}</button>}
+          </div>
+        )}
+        {nahr.zprava && <p className="pozn" role="status">{nahr.zprava}</p>}
         {p.casti.map((c, ci) => (
           <section key={ci}>
             <h2>{c.nadpis}</h2>
@@ -145,7 +168,8 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
               <small><Ikona jmeno="hvezda" plna />Už máte {hvezd === 1 ? '1 hvězdičku' : slovoHvezdicek(hvezd)}</small>
             </a>
           ) : <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6A18 18 0 1 0 42 32A15 15 0 0 1 30 6Z" /></svg>}
-          <h2>{dalsi ? 'Konec pohádky' : 'Dobrou noc'}</h2>
+          {nahrava ? <button className="vedlejsi" onClick={() => void nahr.stop()}><Ikona jmeno="mikrofon" />Uložit nahrávku {cas(nahr.sekund)}</button>
+            : <h2>{docteno && nahr.zprava ? nahr.zprava : dalsi ? 'Konec pohádky' : 'Dobrou noc'}</h2>}
           {dalsi && <a className="hlavni dalsi" href={`#/cteni/${dalsi.id}`}><span>Další pohádka<small>{dalsi.nazev}, {minuty(dalsi.minut)}</small></span></a>}
           {navic && <button className="hlavni dalsi" onClick={pridej}><span>Přidat ještě jednu<small>{navic.nazev}, {minuty(navic.minut)}</small></span></button>}
           <button className="vedlejsi" aria-pressed={!!s.oblibena} onClick={() => zmenStav(p.id, { oblibena: !s.oblibena })}>
@@ -158,8 +182,16 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
       </article>
       <footer className="cteni-pata">
         <Prubeh podil={podil} />
-        <div><span>{Math.round(podil * 100)} % · {docteno ? 'dočteno' : zbyva < 1 ? 'už jen chvilka' : `ještě asi ${minuty(zbyva)}`}</span><button onClick={uzSpi}><Ikona jmeno="mesic" />Už spí</button></div>
+        <div>{nahrava ? <span className="nahravani"><button aria-label={nahr.faze === 'pauza' ? 'Pokračovat v nahrávání' : 'Pozastavit nahrávání'} onClick={nahr.faze === 'pauza' ? nahr.pokracuj : nahr.pauza}><i className={nahr.faze} />{cas(nahr.sekund)}{nahr.faze === 'pauza' ? ' · pokračovat' : ''}</button><button onClick={() => void nahr.stop()}>Stop</button></span>
+          : <span>{Math.round(podil * 100)} % · {docteno ? 'dočteno' : zbyva < 1 ? 'už jen chvilka' : `ještě asi ${minuty(zbyva)}`}</span>}<button onClick={uzSpi}><Ikona jmeno="mesic" />Už spí</button></div>
       </footer>
+      {prepsat && (
+        <Panel nadpis="Nahrát znovu?" zavri={() => setPrepsat(false)}>
+          <p>Tuhle pohádku už nahranou máte. Stará nahrávka se nahradí, až novou dočtete do konce.</p>
+          <button className="hlavni" onClick={() => { setPrepsat(false); void nahr.start() }}>Nahrávat</button>
+          <button className="vedlejsi" onClick={() => setPrepsat(false)}>Nechat starou</button>
+        </Panel>
+      )}
       {textOtevreny && (
         <Panel nadpis="Písmo a barvy" zavri={() => setText(false)}>
           <NastaveniTextu />

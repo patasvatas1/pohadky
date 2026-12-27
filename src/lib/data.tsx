@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { kolikrat } from './odmeny.ts'
+import { nastavPoDohrani } from './prehravac.ts'
 import { nactiVse, ulozNastaveni, ulozStav, VYCHOZI, type Nastaveni, type Stav } from './uloziste.ts'
 
 interface Data {
   nastaveni: Nastaveni
   zmenNastaveni: (z: Partial<Nastaveni>) => void
   stav: (id: string) => Stav
+  stavy: Record<string, Stav>
   zmenStav: (id: string, z: Partial<Stav>) => void
   noc: boolean
   chybaUlozeni: boolean
@@ -46,6 +49,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
     ulozStav(novy).catch(() => setChyba(true))
   }, [])
 
+  // Pohádka doposlouchaná z nahrávky se počítá stejně jako přečtená.
+  useEffect(() => nastavPoDohrani((id) => {
+    zmenStav(id, { misto: undefined, prectena: Date.now(), prectenoKrat: kolikrat(s.current[id] ?? { id }) + 1 })
+  }), [zmenStav])
+
   const rezim = nastaveni?.rezim
   const noc = rezim === 'noc' || (rezim !== 'den' && systemNoc)
   useEffect(() => {
@@ -57,7 +65,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, [rezim, noc])
 
   const hodnota = useMemo(
-    () => nastaveni && { nastaveni, zmenNastaveni, stav: (id: string) => stavy[id] ?? { id }, zmenStav, noc, chybaUlozeni },
+    () => nastaveni && { nastaveni, zmenNastaveni, stav: (id: string) => stavy[id] ?? { id }, stavy, zmenStav, noc, chybaUlozeni },
     [nastaveni, stavy, noc, chybaUlozeni, zmenNastaveni, zmenStav],
   )
   return hodnota ? <Kontext.Provider value={hodnota}>{children}</Kontext.Provider> : null

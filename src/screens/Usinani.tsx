@@ -1,8 +1,11 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Ikona } from '../components/Ikona.tsx'
-import { Volby } from '../components/Panel.tsx'
+import { Panel, Volby } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
-import { cas, pokracuj, pust, usePrehravac, zastav } from '../lib/prehravac.ts'
+import { minuty, POHADKY, pocetPohadek } from '../lib/knihovna.ts'
+import type { Pohadka } from '../lib/pohadka.ts'
+import { cas, pokracuj, pust, pustPohadky, usePrehravac, zastav } from '../lib/prehravac.ts'
+import { smazNahravku } from '../lib/uloziste.ts'
 import { ZVUKY, type ZvukId } from '../lib/zvuky.ts'
 
 const MIN = 5, MAX = 120, KROK = 5
@@ -28,6 +31,8 @@ export function Usinani() {
   return (
     <main className="stranka">
       <h1>Usínání</h1>
+      <VasHlas />
+      <h2 className="nadpis-sekce">Zvuky na usnutí</h2>
       <section className="karta-text">
         <h2 className="delka">Hrát <span>{n.minutZvuku} minut</span></h2>
         <Volby popis="Délka hraní" hodnota={n.minutZvuku} zmen={zmenDelku} moznosti={[10, 20, 30, 60].map((h) => ({ h, t: `${h} min` }))} />
@@ -58,15 +63,69 @@ export function Usinani() {
   )
 }
 
-/** Proužek nad spodní lištou, když zvuk hraje a jste jinde. */
+/** Pohádky, které už někdo namluvil. */
+function VasHlas() {
+  const { nastaveni: n, stav, zmenStav } = useData()
+  const { pohadka, aktivni, zbyva } = usePrehravac()
+  const [pocet, setPocet] = useState(1)
+  const [mazana, setMazana] = useState<Pohadka | null>(null)
+  const nahrane = POHADKY.filter((p) => stav(p.id).nahravka)
+  // Nejdřív ty, které syn neslyšel nejdéle.
+  const cele = nahrane.filter((p) => stav(p.id).nahravka!.cela).sort((a, b) => (stav(a.id).prectena ?? 0) - (stav(b.id).prectena ?? 0))
+  const kolik = Math.min(pocet, cele.length)
+  const vybrane = cele.slice(0, kolik)
+  const naPrehrani = (p: Pohadka) => ({ id: p.id, nazev: p.nazev, sekund: stav(p.id).nahravka!.sekund })
+  const potom = n.zvukPoUsnuti ? { zvuk: n.zvukPoUsnuti, minut: n.minutZvuku } : undefined
+  const smaz = async (p: Pohadka) => {
+    if (pohadka === p.id) zastav()
+    await smazNahravku(p.id).catch(() => {})
+    zmenStav(p.id, { nahravka: undefined })
+    setMazana(null)
+  }
+  return (
+    <section className="karta-text">
+      <h2>Pohádky vaším hlasem</h2>
+      {!nahrane.length && <p>Klepněte u pohádky na <b>Nahrávat</b> a čtěte jako obvykle. Příště ji tady pustíte a displej může být zhasnutý.</p>}
+      {cele.length > 0 && (
+        <>
+          {cele.length > 1 && <Volby popis="Kolik nahraných pohádek" hodnota={kolik} zmen={setPocet} moznosti={[1, 2, 3, 4].filter((h) => h <= cele.length).map((h) => ({ h, t: String(h) }))} />}
+          <button className="hlavni" onClick={() => pustPohadky(vybrane.map(naPrehrani), potom)}>Pustit {pocetPohadek(kolik).replace('pohádka', 'pohádku')}, {minuty(Math.max(1, Math.round(vybrane.reduce((s, p) => s + stav(p.id).nahravka!.sekund, 0) / 60)))}</button>
+          <p className="pozn">{potom ? `Potom bude hrát ${ZVUKY.find((z) => z.id === potom.zvuk)!.nazev}, ${potom.minut} minut.` : 'Potom bude ticho. Zvuk na konec si vyberete ve Večerním čtení.'}</p>
+        </>
+      )}
+      <ul className="nahravky">
+        {nahrane.map((p) => {
+          const hraje = pohadka === p.id && aktivni
+          const info = stav(p.id).nahravka!
+          return (
+            <li key={p.id}>
+              <button className="kulate" aria-label={`${hraje ? 'Zastavit' : 'Pustit'}: ${p.nazev}`} onClick={() => (hraje ? zastav() : pustPohadky([naPrehrani(p)]))}><Ikona jmeno={hraje ? 'stop' : 'hrat'} plna /></button>
+              <span><strong>{p.nazev}</strong><small>{hraje ? `zbývá ${cas(zbyva)}` : cas(info.sekund)}{info.cela ? '' : ', nedokončená'}</small></span>
+              <button className="kulate" aria-label={`Smazat nahrávku: ${p.nazev}`} onClick={() => setMazana(p)}><Ikona jmeno="kos" /></button>
+            </li>
+          )
+        })}
+      </ul>
+      {mazana && (
+        <Panel nadpis="Smazat nahrávku?" zavri={() => setMazana(null)}>
+          <p>Nahrávka pohádky {mazana.nazev} se smaže natrvalo. Pohádka zůstane.</p>
+          <button className="hlavni" onClick={() => void smaz(mazana)}>Smazat nahrávku</button>
+          <button className="vedlejsi" onClick={() => setMazana(null)}>Nechat</button>
+        </Panel>
+      )}
+    </section>
+  )
+}
+
+/** Proužek nad spodní lištou, když něco hraje a jste jinde. */
 export function HrajeProuzek() {
-  const { zvuk, hraje, zbyva } = usePrehravac()
-  if (!zvuk) return null
+  const { aktivni, nazev, hraje, zbyva } = usePrehravac()
+  if (!aktivni) return null
   return (
     <div className="hraje">
-      <a href="#/usinani"><strong>{ZVUKY.find((z) => z.id === zvuk)!.nazev}</strong> {cas(zbyva)}</a>
+      <a href="#/usinani"><strong>{nazev}</strong> {cas(zbyva)}</a>
       {!hraje && <button className="kulate" aria-label="Pokračovat v hraní" onClick={pokracuj}><Ikona jmeno="hrat" plna /></button>}
-      <button className="kulate" aria-label="Zastavit zvuk" onClick={zastav}><Ikona jmeno="stop" plna /></button>
+      <button className="kulate" aria-label="Zastavit" onClick={zastav}><Ikona jmeno="stop" plna /></button>
     </div>
   )
 }

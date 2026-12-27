@@ -210,3 +210,27 @@ article .pozn { font-size: 15px }
 .album .chybi .samolepka { border: 3px dashed var(--linka); background: none; box-shadow: none; color: var(--linka) }
 .album .chybi .ikona { width: 34px; height: 34px }
 .album .chybi strong { color: var(--tlumeny) }
+
+.hlas { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; line-height: 1.3 }
+.hlas .cip { display: flex; align-items: center; gap: 7px; font-size: 16px; font-variant-numeric: tabular-nums }
+.hlas .ikona { width: 20px; height: 20px }
+.hlas + .pozn { margin-top: 10px }
+.nahravani { display: flex; gap: 6px; font-variant-numeric: tabular-nums }
+.nahravani i { width: 13px; height: 13px; border-radius: 50%; background: #d23c2c }
+.nahravani i.pauza { background: none; border: 3px solid var(--tlumeny) }
+.hlasem { margin-top: 10px }
+.karta-text .hlavni { margin-top: 14px }
+.karta-text .vedlejsi { margin-top: 10px; background: var(--pozadi) }
+.karta-text .volby { margin-top: 12px }
+.karta-text h3 + .volby, .delka + .volby { margin-top: 0 }
+.nahravky li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linka) }
+.nahravky li:first-child { margin-top: 14px }
+.nahravky li > span { flex: 1; min-width: 0 }
+.nahravky strong { display: block; font: 700 16px/1.2 Grandstander, 'Trebuchet MS', sans-serif }
+.nahravky small { font-size: 14px; color: var(--tlumeny); font-variant-numeric: tabular-nums }
+.nahravky .kulate { background: var(--pozadi); color: var(--akcent) }
+.zaloha label { position: relative; cursor: pointer }
+.zaloha input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer }
+.zaloha label:focus-within { outline: 3px solid var(--akcent); outline-offset: 2px }
+.zaloha > p[role='status'] { margin-top: 14px }
+.panel .pozn { margin-top: 10px }

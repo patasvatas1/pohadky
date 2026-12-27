@@ -1,4 +1,5 @@
 import { KrokyInstalace } from '../components/Navod.tsx'
+import { Zalohovani } from '../components/Zalohovani.tsx'
 import { NastaveniTextu } from '../components/NastaveniTextu.tsx'
 import { useData } from '../lib/data.tsx'
 import { zPlochy } from '../lib/zarizeni.ts'
@@ -14,6 +15,7 @@ export function Nastaveni() {
         <NastaveniTextu />
         <p className="ukazka" style={{ fontSize: n.pismo, lineHeight: n.radkovani }}>Příliš žluťoučké káčátko skočilo do louže. Čvacht!</p>
       </section>
+      <Zalohovani />
       {!zPlochy && <section className="karta-text"><h2>Přidání na plochu iPhonu</h2><KrokyInstalace /></section>}
       <section className="karta-text">
         <h2>Soukromí</h2>
