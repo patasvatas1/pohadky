@@ -5,6 +5,7 @@ import { Obrazek } from '../components/Obrazek.tsx'
 import { Panel, Volby } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
 import { filtruj, minuty, POHADKY, vyberNahodne, type Filtr } from '../lib/knihovna.ts'
+import { vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import { DELKA_POPIS, DELKY, TEMATA, VEKY, VEK_POPIS, type Delka, type Pohadka, type Tema, type Vek } from '../lib/pohadka.ts'
 
 // Přežije návrat ze čtení, ne zavření aplikace. (Věk se ukládá trvale.)
@@ -26,6 +27,9 @@ export function Knihovna() {
     addEventListener('scroll', uloz, { passive: true })
     return () => removeEventListener('scroll', uloz)
   }, [])
+
+  const zbyvaDnes = nastaveni.vecer && vecerPlati(nastaveni.vecer.kdy) ? zbyvaVecer(nastaveni.vecer, stav).length : 0
+  const vecerZacal = zbyvaDnes > 0 && zbyvaDnes < nastaveni.vecer!.ids.length
 
   const oblibena = (id: string) => !!stav(id).oblibena
   const prectena = (id: string) => !!stav(id).prectena
@@ -55,7 +59,8 @@ export function Knihovna() {
       <header className="hlavicka"><h1>Pohádky</h1><PrepinacNoci /></header>
       <div className="uvod">
         {rozectena && <Pokracovat p={rozectena} podil={stav(rozectena.id).misto!.podil} />}
-        <button className="hlavni" onClick={losuj} disabled={!kLosovani.length}>Vyber pohádku za nás</button>
+        <a className="hlavni" href="#/vecer"><Ikona jmeno="mesic" />{vecerZacal ? `Večerní čtení, zbývá ${zbyvaDnes}` : 'Večerní čtení'}</a>
+        <button className="vedlejsi" onClick={losuj} disabled={!kLosovani.length}>Vyber pohádku za nás</button>
       </div>
       <Volby<Vek | ''> popis="Věk" hodnota={nastaveni.vek ?? ''} zmen={(v) => zmenVek(v || null)}
         moznosti={[{ h: '', t: 'Všechny' }, ...VEKY.map((v) => ({ h: v, t: VEK_POPIS[v] }))]} />

@@ -155,3 +155,28 @@ article .pozn { font-size: 15px }
 .zvuky .obrazek { flex: none }
 .delka + .volby { display: grid; grid-template-columns: repeat(4, 1fr) }
 .delka + .volby .cip { padding: 8px 2px }
+
+.cteni-hlavicka span b { display: block; color: var(--text) }
+.cteni-pata > div:last-child { align-items: center; margin-top: 4px }
+.cteni-pata button { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 16px 4px 12px; border-radius: 22px; background: var(--karta); color: var(--text); font-size: 16px }
+.cteni-pata button .ikona { width: 20px; height: 20px }
+.dalsi small { display: block; margin-top: 3px; font: 400 14px/1.3 Literata, Georgia, serif }
+
+.zpet-hlavicka { justify-content: flex-start; gap: 12px }
+.zpet-hlavicka h1 { font-size: 28px }
+.souhrn { margin: 20px 4px 10px; font-size: 18px }
+.porad { display: grid; gap: 10px; margin-bottom: 16px }
+.porad li { display: flex; align-items: center; gap: 4px; padding-right: 8px; border-radius: 20px; overflow: hidden; background: var(--karta) }
+.porad li a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 76px }
+.porad .obrazek { width: 104px; height: 76px; flex: none }
+.porad strong { display: block; font: 700 17px/1.15 Grandstander, 'Trebuchet MS', sans-serif }
+.porad small { font-size: 14px; color: var(--tlumeny) }
+.porad .hotova a { opacity: .6 }
+.porad .kulate { background: none; color: var(--akcent) }
+
+.spi { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; padding: 24px 24px calc(40px + var(--db)); background: #0b0706; color: #8a6546; text-align: center }
+.spi p { margin-top: auto; font: 700 30px/1.2 Grandstander, 'Trebuchet MS', sans-serif }
+.spi small { margin-bottom: auto; font-size: 15px }
+.spi a, .spi button { width: 100%; max-width: 340px; min-height: 54px; display: grid; place-items: center; border: 1px solid #33241a; border-radius: 27px; font-size: 17px }
+.cip { min-width: 48px }
+.souhrn { margin-top: 4px }

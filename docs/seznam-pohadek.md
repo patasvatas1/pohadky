@@ -13,16 +13,16 @@ Stav: `[ ]` čeká na napsání, `[x]` hotovo (napsáno a zkontrolován rozsah i
 | Stav | Č. | Název | Téma | Děj jednou větou |
 |---|---|---|---|---|
 | [x] | 1 | Káčátko a pět louží | zvířátka | Káčátko Bublinka po dešti skáče z louže do louže, každá je větší, a v té poslední najde kamarádku žabku. |
-| [ ] | 2 | Kdo to ťuká? | rodina | Anička s babičkou v chaloupce hádají, kdo ťuká: kapka, větvička, sýkorka, a nakonec je to dědeček s košíkem. |
-| [ ] | 3 | Kde je moje čepice? | roční období | Medvídek Ňufík chce na sníh a hledá čepici po celém domečku, a přitom ji má celou dobu na hlavě. |
-| [ ] | 4 | Vláček Šupito veze hračky spát | usínání | Dřevěný vláček jezdí po pokojíčku a jednu hračku po druhé odváží do postýlky. |
-| [ ] | 5 | Kotě a utíkající klubíčko | zvířátka | Kotě Mourek běží za klubíčkem přes celý dům a na konci nitky najde klín, ve kterém se krásně přede. |
-| [ ] | 6 | Šneček jde na jahodu | zvířátka | Šneček Pomalík leze přes záhon tak pomalu, že jahoda zatím stihne zčervenat a osladnout. |
-| [ ] | 7 | Dobrou noc, dvorečku | usínání | Slepička Pipka obchází dvoreček, každému popřeje dobrou noc a každý jí odpoví po svém. |
-| [ ] | 8 | Dvě botičky | přátelství | Levá botička chce doleva a pravá doprava, dokud nezjistí, že daleko dojdou jenom spolu. |
-| [ ] | 9 | Jehňátko a bílý mráček | rodina | Jehňátko Béďa si na louce splete mráček s maminkou a podle hlasu najde tu pravou. |
-| [ ] | 10 | Kam se kutálí oříšek? | les | Veverce Zrzce upadne oříšek a kutálí se lesem od zvířátka ke zvířátku, až dokutálí samé kamarády k jedné svačině. |
-| [ ] | 11 | Kouzelná deka | kouzla | Deka se při Eliščině hře mění v loďku, v kopec i ve stan a večer zase v tu nejteplejší deku. |
+| [x] | 2 | Kdo to ťuká? | rodina | Anička s babičkou v chaloupce hádají, kdo ťuká: kapka, větvička, sýkorka, a nakonec je to dědeček s košíkem. |
+| [x] | 3 | Kde je moje čepice? | roční období | Medvídek Ňufík chce na sníh a hledá čepici po celém domečku, a přitom ji má celou dobu na hlavě. |
+| [x] | 4 | Vláček Šupito veze hračky spát | usínání | Dřevěný vláček jezdí po pokojíčku a jednu hračku po druhé odváží do postýlky. |
+| [x] | 5 | Kotě a utíkající klubíčko | zvířátka | Kotě Mourek běží za klubíčkem přes celý dům a na konci nitky najde klín, ve kterém se krásně přede. |
+| [x] | 6 | Šneček jde na jahodu | zvířátka | Šneček Pomalík leze přes záhon tak pomalu, že jahoda zatím stihne zčervenat a osladnout. |
+| [x] | 7 | Dobrou noc, dvorečku | usínání | Slepička Pipka obchází dvoreček, každému popřeje dobrou noc a každý jí odpoví po svém. |
+| [x] | 8 | Dvě botičky | přátelství | Levá botička chce doleva a pravá doprava, dokud nezjistí, že daleko dojdou jenom spolu. |
+| [x] | 9 | Jehňátko a bílý mráček | rodina | Jehňátko Béďa si na louce splete mráček s maminkou a podle hlasu najde tu pravou. |
+| [x] | 10 | Kam se kutálí oříšek? | les | Veverce Zrzce upadne oříšek a kutálí se lesem od zvířátka ke zvířátku, až dokutálí samé kamarády k jedné svačině. |
+| [x] | 11 | Kouzelná deka | kouzla | Deka se při Eliščině hře mění v loďku, v kopec i ve stan a večer zase v tu nejteplejší deku. |
 | [ ] | 12 | Měsíček v kbelíku | usínání | Vojtíšek objeví na chalupě v kbelíku s vodou měsíček a hledá způsob, jak ho pustit zpátky na nebe. |
 | [ ] | 13 | Jablíčko, pusť se! | odvaha | Poslední jablíčko na stromě se bojí spadnout, a tak mu kamarádi dole nachystají měkkou hromadu listí. |
 | [ ] | 14 | Traktůrek Brumla čeká | přátelství | Hlučný traktůrek potká na cestě husí rodinku a naučí se zastavit, počkat a brumlat potichoučku. |

@@ -1,7 +1,13 @@
 import type { Vek } from './pohadka.ts'
+import type { ZvukId } from './zvuky.ts'
 
 export type Rezim = 'auto' | 'den' | 'noc'
-export interface Nastaveni { vek: Vek | null; pismo: number; radkovani: number; rezim: Rezim; navodSkryt: boolean; minutZvuku: number }
+export interface Nastaveni { vek: Vek | null; pismo: number; radkovani: number; rezim: Rezim; navodSkryt: boolean; minutZvuku: number
+  /** Kolik pohádek navrhnout na večer a co pustit po „Už spí“. */
+  pocetVecer: number; zvukPoUsnuti: ZvukId | null
+  /** Dnešní večerní čtení v pořadí, jak půjde za sebou. */
+  vecer: { ids: string[]; kdy: number } | null
+}
 /** Vše, co si pamatujeme o jedné pohádce. */
 export interface Stav {
   id: string
@@ -12,7 +18,7 @@ export interface Stav {
   prectena?: number
 }
 
-export const VYCHOZI: Nastaveni = { vek: null, pismo: 22, radkovani: 1.6, rezim: 'auto', navodSkryt: false, minutZvuku: 10 }
+export const VYCHOZI: Nastaveni = { vek: null, pismo: 22, radkovani: 1.6, rezim: 'auto', navodSkryt: false, minutZvuku: 10, pocetVecer: 4, zvukPoUsnuti: null, vecer: null }
 
 let db: Promise<IDBDatabase> | undefined
 function otevri() {

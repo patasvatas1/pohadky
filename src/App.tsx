@@ -7,6 +7,7 @@ import { jeApple, zPlochy } from './lib/zarizeni.ts'
 import { Cteni } from './screens/Cteni.tsx'
 import { Knihovna } from './screens/Knihovna.tsx'
 import { Nastaveni } from './screens/Nastaveni.tsx'
+import { Spi, Vecer } from './screens/Vecer.tsx'
 import { HrajeProuzek, Usinani } from './screens/Usinani.tsx'
 
 export function App() {
@@ -22,12 +23,14 @@ export function App() {
   const pohadka = cesta.startsWith('#/cteni/') ? POHADKY.find((p) => p.id === cesta.slice(8)) : undefined
   if (pohadka) return <Cteni key={pohadka.id} pohadka={pohadka} />
 
+  if (cesta === '#/spi') return <Spi />
+
   const kde = cesta === '#/nastaveni' ? 'nastaveni' : cesta === '#/usinani' ? 'usinani' : 'knihovna'
   const tady = (x: string) => (x === kde ? 'page' : undefined)
   return (
     <>
       {chybaUlozeni && <p className="varovani" role="alert">Telefon nedovolil ukládání. Oblíbené a rozečtená místa se po zavření ztratí.</p>}
-      {kde === 'nastaveni' ? <Nastaveni /> : kde === 'usinani' ? <Usinani /> : <Knihovna />}
+      {kde === 'nastaveni' ? <Nastaveni /> : kde === 'usinani' ? <Usinani /> : cesta === '#/vecer' ? <Vecer /> : <Knihovna />}
       {kde !== 'usinani' && <HrajeProuzek />}
       <nav className="lista">
         <a href="#/" aria-current={tady('knihovna')}><Ikona jmeno="kniha" />Knihovna</a>

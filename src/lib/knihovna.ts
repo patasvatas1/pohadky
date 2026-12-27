@@ -29,6 +29,8 @@ export function vyberNahodne(kandidati: Pohadka[], prectena: (id: string) => boo
   return pytel.length ? pytel[Math.floor(Math.random() * pytel.length)] : null
 }
 
+export const pocetPohadek = (n: number) => (n === 1 ? '1 pohádka' : n < 5 ? `${n} pohádky` : `${n} pohádek`)
+
 export function minuty(n: number): string {
   return n === 1 ? '1 minuta' : n < 5 ? `${n} minuty` : `${n} minut`
 }

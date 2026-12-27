@@ -4,12 +4,14 @@ import { NastaveniTextu, PrepinacNoci } from '../components/NastaveniTextu.tsx'
 import { Panel } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
 import { useNezhasinat } from '../lib/displej.ts'
-import { minuty } from '../lib/knihovna.ts'
+import { minuty, POHADKY } from '../lib/knihovna.ts'
+import { hrajeZvuk, pust } from '../lib/prehravac.ts'
+import { dalsiMimo, vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import type { Pohadka } from '../lib/pohadka.ts'
 import { Prubeh } from './Knihovna.tsx'
 
 export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
-  const { nastaveni: n, stav, zmenStav } = useData()
+  const { nastaveni: n, zmenNastaveni, stav, zmenStav } = useData()
   const s = stav(p.id)
   const [zacatek] = useState(() => s.misto)
   const [puvodniPrecteni] = useState(() => s.prectena)
@@ -92,13 +94,31 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
     naOdstavec()
   }
 
+  // Večerní čtení: pohádka je součástí dnešního pořadí.
+  const vecer = n.vecer && vecerPlati(n.vecer.kdy) && n.vecer.ids.includes(p.id) ? n.vecer : null
+  const poradi = vecer ? vecer.ids.indexOf(p.id) : 0
+  const zbyvajici = vecer ? zbyvaVecer(vecer, stav).filter((id) => id !== p.id) : []
+  // Další v pořadí, a když už za touto nic není, tak přeskočené před ní.
+  const dalsi = POHADKY.find((x) => x.id === (zbyvajici.find((id) => vecer!.ids.indexOf(id) > poradi) ?? zbyvajici[0]))
+  const navic = vecer && !dalsi ? dalsiMimo(POHADKY.filter((x) => !n.vek || x.vek === n.vek), stav, vecer.ids) : undefined
+  const pridej = () => {
+    zmenNastaveni({ vecer: { ...vecer!, ids: [...vecer!.ids, navic!.id] } })
+    location.hash = `#/cteni/${navic!.id}`
+  }
+  const uzSpi = () => {
+    ulozMisto()
+    try { sessionStorage.setItem('spi-odkud', p.id) } catch { /* nevadí */ }
+    if (n.zvukPoUsnuti && !hrajeZvuk()) pust(n.zvukPoUsnuti, n.minutZvuku)
+    location.hash = '#/spi'
+  }
+
   let i = 0
   const zbyva = Math.round((1 - podil) * p.minut)
   return (
     <div className="cteni">
       <header className="cteni-hlavicka">
-        <a className="kulate" href="#/" aria-label="Zpět do knihovny"><Ikona jmeno="zpet" /></a>
-        <span>Část {cast + 1} {p.casti.length < 5 ? 'ze' : 'z'} {p.casti.length}</span>
+        <a className="kulate" href={vecer ? '#/vecer' : '#/'} aria-label={vecer ? 'Zpět na večerní čtení' : 'Zpět do knihovny'}><Ikona jmeno="zpet" /></a>
+        <span>{vecer && <b>Pohádka {poradi + 1} {vecer.ids.length < 5 ? 'ze' : 'z'} {vecer.ids.length}</b>}Část {cast + 1} {p.casti.length < 5 ? 'ze' : 'z'} {p.casti.length}</span>
         <button className="kulate pismena" aria-label="Písmo a barvy" onClick={() => setText(true)}>Aa</button>
         <PrepinacNoci />
       </header>
@@ -113,18 +133,20 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
         ))}
         <div ref={konec} className="konec">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6A18 18 0 1 0 42 32A15 15 0 0 1 30 6Z" /></svg>
-          <h2>Dobrou noc</h2>
+          <h2>{dalsi ? 'Konec pohádky' : 'Dobrou noc'}</h2>
+          {dalsi && <a className="hlavni dalsi" href={`#/cteni/${dalsi.id}`}><span>Další pohádka<small>{dalsi.nazev}, {minuty(dalsi.minut)}</small></span></a>}
+          {navic && <button className="hlavni dalsi" onClick={pridej}><span>Přidat ještě jednu<small>{navic.nazev}, {minuty(navic.minut)}</small></span></button>}
           <button className="vedlejsi" aria-pressed={!!s.oblibena} onClick={() => zmenStav(p.id, { oblibena: !s.oblibena })}>
             <Ikona jmeno="srdce" plna={s.oblibena} />{s.oblibena ? 'Je v oblíbených' : 'Přidat do oblíbených'}
           </button>
-          <a className="vedlejsi" href="#/usinani"><Ikona jmeno="nota" />Pustit zvuk na usnutí</a>
-          <a className="hlavni" href="#/">Zpět do knihovny</a>
+          {!vecer && <a className="vedlejsi" href="#/usinani"><Ikona jmeno="nota" />Pustit zvuk na usnutí</a>}
+          {!vecer && <a className="hlavni" href="#/">Zpět do knihovny</a>}
           {docteno && <button className="odkaz" onClick={jesteNe}>Ještě jsme nedočetli</button>}
         </div>
       </article>
       <footer className="cteni-pata">
         <Prubeh podil={podil} />
-        <div><span>{Math.round(podil * 100)} %</span><span>{docteno ? 'dočteno' : zbyva < 1 ? 'už jen chvilka' : `ještě asi ${minuty(zbyva)}`}</span></div>
+        <div><span>{Math.round(podil * 100)} % · {docteno ? 'dočteno' : zbyva < 1 ? 'už jen chvilka' : `ještě asi ${minuty(zbyva)}`}</span><button onClick={uzSpi}><Ikona jmeno="mesic" />Už spí</button></div>
       </footer>
       {textOtevreny && (
         <Panel nadpis="Písmo a barvy" zavri={() => setText(false)}>
