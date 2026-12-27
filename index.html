@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pohádky</title>
+    <meta name="description" content="Pohádky na dobrou noc, které čte dospělý dětem." />
+    <meta name="theme-color" content="#f8e9cf" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pohádky" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./ikona.svg" />
+    <script>
+      // Barva pozadí hned při startu, ať večer neblikne světlá plocha.
+      try {
+        var r = localStorage.getItem('rezim')
+        if (r === 'noc' || (r !== 'den' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.rezim = 'noc'
+          document.querySelector('meta[name=theme-color]').content = '#1d1512'
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #f8e9cf }
+      html[data-rezim='noc'] { background: #1d1512 }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

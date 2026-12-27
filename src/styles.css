@@ -1,0 +1,136 @@
+@font-face { font-family: Literata; font-weight: 200 900; font-display: swap; src: url(./fonts/literata-latin-wght-normal.woff2) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2009, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2212 }
+@font-face { font-family: Literata; font-weight: 200 900; font-display: swap; src: url(./fonts/literata-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+100-17F }
+@font-face { font-family: Grandstander; font-weight: 100 900; font-display: swap; src: url(./fonts/grandstander-latin-wght-normal.woff2) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201E, U+2026, U+2212 }
+@font-face { font-family: Grandstander; font-weight: 100 900; font-display: swap; src: url(./fonts/grandstander-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+100-17F }
+
+:root {
+  --pozadi: #f8e9cf; --text: #3b2a20; --tlumeny: #6d5345; --karta: #fff7e8; --linka: #e2c9a0;
+  --akcent: #b5432a; --na-akcentu: #fff6e6; --vybrany: #3b2a20; --na-vybranem: #fbecd0;
+  --dl: env(safe-area-inset-left, 0px); --dr: env(safe-area-inset-right, 0px); --db: env(safe-area-inset-bottom, 0px); --dt: env(safe-area-inset-top, 0px);
+  color-scheme: light;
+}
+:root[data-rezim='noc'] {
+  --pozadi: #1d1512; --text: #d9b48a; --tlumeny: #ab8866; --karta: #2b1f19; --linka: #3c2c22;
+  --akcent: #c98246; --na-akcentu: #1d1512; --vybrany: #8a5a34; --na-vybranem: #fbdcb4;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+html, body { background: var(--pozadi) }
+body { color: var(--text); font: 16px/1.45 Literata, Georgia, serif; -webkit-tap-highlight-color: transparent; overflow-wrap: break-word }
+h1, h2, h3, .hlavni, .vedlejsi, .pokracovat strong, .pismena, .krokovac button { font-family: Grandstander, 'Trebuchet MS', sans-serif; font-weight: 700; line-height: 1.15 }
+button, input { font: inherit; color: inherit }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation }
+a { color: inherit; text-decoration: none }
+ul, ol { list-style: none; padding: 0 }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px }
+.ikona { width: 24px; height: 24px; flex: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.obrazek { display: block; width: 100% }
+:root[data-rezim='noc'] .obrazek { filter: brightness(.68) saturate(.8) sepia(.15) }
+.tlumene { color: var(--tlumeny) }
+.varovani { background: var(--akcent); color: var(--na-akcentu); padding: calc(10px + var(--dt)) 18px 10px }
+
+.stranka { max-width: 1040px; margin: auto; padding: calc(14px + var(--dt)) calc(18px + var(--dr)) calc(110px + var(--db)) calc(18px + var(--dl)) }
+.uzka { max-width: 640px }
+.stranka > h1, .hlavicka h1 { font-size: 33px }
+.hlavicka { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px }
+.kulate { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--karta); display: grid; place-items: center }
+.kulate[aria-pressed='true'] { background: var(--vybrany); color: var(--na-vybranem) }
+.pismena { font-size: 19px }
+
+.uvod { display: grid; gap: 12px; margin-bottom: 14px }
+.pokracovat { display: flex; min-height: 126px; border-radius: 22px; overflow: hidden; background: #2f4a52; color: #fbecd0 }
+.pokracovat .obrazek { width: 118px; height: auto; flex: none }
+.pokracovat div:not(.prubeh) { flex: 1; min-width: 0; padding: 14px; display: flex; flex-direction: column; justify-content: center }
+.pokracovat small { font-size: 14px }
+.pokracovat strong { font-size: 19px; margin: 3px 0 10px }
+.pokracovat .prubeh { margin-bottom: 7px; background: #ffffff30 }
+.pokracovat .prubeh i { background: #f2b54a }
+:root[data-rezim='noc'] .pokracovat { background: #22343a; color: #d9b48a }
+:root[data-rezim='noc'] .pokracovat .prubeh i { background: #c98246 }
+.prubeh { height: 7px; border-radius: 9px; background: var(--linka); overflow: hidden }
+.prubeh i { display: block; height: 100%; border-radius: 9px; background: var(--akcent) }
+
+.hlavni, .vedlejsi { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 10px 20px; border-radius: 29px; font-size: 20px; text-align: center }
+.hlavni { background: var(--akcent); color: var(--na-akcentu) }
+.vedlejsi { background: var(--karta); font-size: 18px }
+.panel .vedlejsi { background: var(--pozadi) }
+.hlavni:disabled { opacity: .5 }
+.odkaz { min-height: 48px; padding: 0 16px; font-size: 16px; text-decoration: underline; color: var(--tlumeny) }
+
+.volby { display: flex; flex-wrap: wrap; gap: 8px }
+.cip { min-height: 44px; padding: 8px 14px; border-radius: 22px; background: var(--karta); font-size: 15px; white-space: nowrap }
+.panel .cip, .karta-text .cip { background: var(--pozadi) }
+.cip[aria-pressed='true'], .panel .cip[aria-pressed='true'], .karta-text .cip[aria-pressed='true'] { background: var(--vybrany); color: var(--na-vybranem) }
+.cip:disabled { opacity: .4; cursor: default }
+@media (max-width: 400px) { .stranka > .volby { gap: 6px } .stranka > .volby .cip { padding: 8px 12px } }
+
+.hledani { display: flex; gap: 8px; margin: 12px 0 }
+.hledani label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding-left: 14px; border-radius: 24px; background: var(--karta); color: var(--tlumeny) }
+.hledani label:focus-within { outline: 3px solid var(--akcent) }
+.hledani input { flex: 1; width: 0; min-width: 0; height: 48px; padding-right: 12px; border: 0; background: none; color: var(--text); font-size: 17px; outline: 0; appearance: none }
+.hledani input::placeholder { color: var(--tlumeny); opacity: 1 }
+
+.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px }
+.karta { position: relative; border-radius: 20px; overflow: hidden; background: var(--karta) }
+.karta a { display: block; height: 100%; padding-bottom: 12px }
+.karta a:focus-visible { outline-offset: -4px; border-radius: 20px }
+.karta .obrazek { aspect-ratio: 170 / 112 }
+.karta h2 { font-size: 17px; min-height: 2.300em; margin: 11px 12px 5px }
+.karta p { font-size: 14px; color: var(--tlumeny); margin: 0 12px }
+.karta .prectena { display: flex; align-items: center; gap: 4px; margin-top: 3px }
+.prectena .ikona { width: 16px; height: 16px; stroke-width: 3 }
+.srdce { position: absolute; top: 0; right: 0; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; color: var(--akcent) }
+.srdce span { width: 36px; height: 36px; border-radius: 50%; background: var(--karta); display: grid; place-items: center }
+.srdce .ikona { width: 20px; height: 20px }
+.prazdno { padding: 34px 12px; text-align: center; display: grid; gap: 18px; font-size: 18px; max-width: 440px; margin: auto }
+@media (min-width: 700px) {
+  .mrizka { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 18px }
+  .uvod { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center }
+  .karta h2 { font-size: 20px }
+}
+
+.lista { position: fixed; z-index: 1; inset: auto 0 0; display: flex; justify-content: center; padding: 0 var(--dr) var(--db) var(--dl); background: var(--karta); border-top: 1px solid var(--linka) }
+.lista a { flex: 1; max-width: 180px; min-height: 62px; display: grid; place-content: center; justify-items: center; font-size: 13px; color: var(--tlumeny) }
+.lista a[aria-current] { color: var(--akcent); font-weight: 700 }
+
+.karta-text { background: var(--karta); border-radius: 22px; padding: 18px; margin-top: 16px }
+.karta-text h2 { font-size: 21px; margin-bottom: 12px }
+h3 { font-size: 17px; margin: 18px 0 9px }
+.karta-text > h3:first-child { margin-top: 0 }
+.ukazka { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linka) }
+.krokovac { display: flex; align-items: center; gap: 8px }
+.krokovac button { flex: 1; max-width: 140px; min-height: 52px; border-radius: 26px; background: var(--pozadi); font-size: 21px }
+.krokovac button:disabled { opacity: .4 }
+.krokovac output { width: 56px; text-align: center; font-size: 19px }
+.kroky { display: grid; gap: 14px }
+.kroky li { display: flex; gap: 12px }
+.kroky .ikona { color: var(--akcent) }
+.pozn { font-size: 15px; line-height: 1.45; color: var(--tlumeny); margin-top: 16px }
+
+.panel { width: 100%; max-width: 520px; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--karta); color: var(--text); overflow-y: auto; overscroll-behavior: contain }
+.panel::backdrop { background: #120c0a99 }
+.panel-obsah { padding: 22px 20px calc(20px + var(--db)) }
+.panel-obsah > h2 { font-size: 24px; margin-bottom: 14px }
+.panel .hlavni { margin-top: 22px }
+.panel .vedlejsi { margin-top: 10px }
+.los .obrazek { aspect-ratio: 170 / 90; border-radius: 18px }
+.los h3 { font-size: 23px; margin: 14px 0 6px }
+.los .tlumene { margin-top: 6px }
+@media (min-width: 700px) { .panel { margin: auto; border-radius: 26px } }
+
+.cteni-hlavicka { position: fixed; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: calc(8px + var(--dt)) calc(14px + var(--dr)) 8px calc(14px + var(--dl)); background: var(--pozadi) }
+.cteni-hlavicka span { flex: 1; font-size: 14px; color: var(--tlumeny); text-align: center; padding-left: 48px }
+article { max-width: 36em; margin: auto; padding: calc(80px + var(--dt)) calc(24px + var(--dr)) calc(84px + var(--db)) calc(24px + var(--dl)) }
+article h1 { font-size: 1.360em }
+article section > h2 { font-size: 1.050em; color: var(--akcent); margin: 2em 0 .8em }
+article h1 + section > h2, article .pozn + section > h2 { margin-top: .9em }
+article section p { margin-bottom: .75em }
+article .pozn { font-size: 15px }
+.konec { min-height: calc(100dvh - 160px); padding: 40px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; line-height: 1.3 }
+.konec > svg { width: 64px; fill: #e0a33c }
+.konec h2 { font-size: 28px; margin-bottom: 14px }
+.konec > .hlavni, .konec > .vedlejsi { max-width: 340px }
+.cteni-pata { position: fixed; inset: auto 0 0; padding: 10px calc(24px + var(--dr)) calc(8px + var(--db)) calc(24px + var(--dl)); background: var(--pozadi) }
+.cteni-pata > div:last-child { display: flex; justify-content: space-between; font-size: 14px; color: var(--tlumeny); margin-top: 6px }
+.cteni-pata .prubeh { height: 5px }
