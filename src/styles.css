@@ -134,3 +134,24 @@ article .pozn { font-size: 15px }
 .cteni-pata { position: fixed; inset: auto 0 0; padding: 10px calc(24px + var(--dr)) calc(8px + var(--db)) calc(24px + var(--dl)); background: var(--pozadi) }
 .cteni-pata > div:last-child { display: flex; justify-content: space-between; font-size: 14px; color: var(--tlumeny); margin-top: 6px }
 .cteni-pata .prubeh { height: 5px }
+
+.delka { display: flex; justify-content: space-between }
+.delka span { color: var(--akcent) }
+.delka-krok { margin-top: 10px }
+.delka-krok button { max-width: none }
+.zvuky { margin-top: 16px }
+.zvuky button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 0 0 13px; text-align: left; touch-action: manipulation }
+.zvuky button:focus-visible { outline-offset: -4px; border-radius: 20px }
+.zvuky .karta:has([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--akcent) }
+.zvuky strong, .hraje strong { font-family: Grandstander, 'Trebuchet MS', sans-serif }
+.zvuky strong { display: block; margin: 11px 12px 3px; font-size: 17px; line-height: 1.15 }
+.zvuky small { display: block; margin: 0 12px; font-size: 14px; color: var(--tlumeny); font-variant-numeric: tabular-nums }
+.znacka { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--karta); color: var(--akcent) }
+.znacka .ikona, .hraje .ikona { width: 20px; height: 20px }
+.hraje { position: fixed; z-index: 1; left: 0; right: 0; bottom: calc(70px + var(--db)); display: flex; align-items: center; gap: 6px; max-width: 480px; margin: 0 auto; width: calc(100% - 24px); min-height: 56px; padding: 4px 4px 4px 20px; border-radius: 28px; background: var(--vybrany); color: var(--na-vybranem); font-variant-numeric: tabular-nums }
+.hraje a { flex: 1; min-height: 48px; display: flex; align-items: center; gap: 10px }
+.hraje .kulate { background: #ffffff22 }
+.stranka:has(~ .hraje) { padding-bottom: calc(175px + var(--db)) }
+.zvuky .obrazek { flex: none }
+.delka + .volby { display: grid; grid-template-columns: repeat(4, 1fr) }
+.delka + .volby .cip { padding: 8px 2px }

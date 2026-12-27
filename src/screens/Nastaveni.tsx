@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 
 export function Nastaveni() {
   const { nastaveni: n } = useData()
-  useEffect(() => scrollTo(0, 0), [])
+  useEffect(() => { scrollTo(0, 0) }, [])
   return (
     <main className="stranka uzka">
       <h1>Nastavení</h1>

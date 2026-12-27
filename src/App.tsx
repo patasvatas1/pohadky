@@ -7,6 +7,7 @@ import { jeApple, zPlochy } from './lib/zarizeni.ts'
 import { Cteni } from './screens/Cteni.tsx'
 import { Knihovna } from './screens/Knihovna.tsx'
 import { Nastaveni } from './screens/Nastaveni.tsx'
+import { HrajeProuzek, Usinani } from './screens/Usinani.tsx'
 
 export function App() {
   const [cesta, setCesta] = useState(location.hash)
@@ -21,14 +22,17 @@ export function App() {
   const pohadka = cesta.startsWith('#/cteni/') ? POHADKY.find((p) => p.id === cesta.slice(8)) : undefined
   if (pohadka) return <Cteni key={pohadka.id} pohadka={pohadka} />
 
-  const vNastaveni = cesta === '#/nastaveni'
+  const kde = cesta === '#/nastaveni' ? 'nastaveni' : cesta === '#/usinani' ? 'usinani' : 'knihovna'
+  const tady = (x: string) => (x === kde ? 'page' : undefined)
   return (
     <>
       {chybaUlozeni && <p className="varovani" role="alert">Telefon nedovolil ukládání. Oblíbené a rozečtená místa se po zavření ztratí.</p>}
-      {vNastaveni ? <Nastaveni /> : <Knihovna />}
+      {kde === 'nastaveni' ? <Nastaveni /> : kde === 'usinani' ? <Usinani /> : <Knihovna />}
+      {kde !== 'usinani' && <HrajeProuzek />}
       <nav className="lista">
-        <a href="#/" aria-current={vNastaveni ? undefined : 'page'}><Ikona jmeno="kniha" />Knihovna</a>
-        <a href="#/nastaveni" aria-current={vNastaveni ? 'page' : undefined}><Ikona jmeno="nastaveni" />Nastavení</a>
+        <a href="#/" aria-current={tady('knihovna')}><Ikona jmeno="kniha" />Knihovna</a>
+        <a href="#/usinani" aria-current={tady('usinani')}><Ikona jmeno="nota" />Usínání</a>
+        <a href="#/nastaveni" aria-current={tady('nastaveni')}><Ikona jmeno="nastaveni" />Nastavení</a>
       </nav>
       {jeApple && !zPlochy && !nastaveni.navodSkryt && <Navod zavri={() => zmenNastaveni({ navodSkryt: true })} />}
     </>

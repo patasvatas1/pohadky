@@ -117,6 +117,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
           <button className="vedlejsi" aria-pressed={!!s.oblibena} onClick={() => zmenStav(p.id, { oblibena: !s.oblibena })}>
             <Ikona jmeno="srdce" plna={s.oblibena} />{s.oblibena ? 'Je v oblíbených' : 'Přidat do oblíbených'}
           </button>
+          <a className="vedlejsi" href="#/usinani"><Ikona jmeno="nota" />Pustit zvuk na usnutí</a>
           <a className="hlavni" href="#/">Zpět do knihovny</a>
           {docteno && <button className="odkaz" onClick={jesteNe}>Ještě jsme nedočetli</button>}
         </div>

@@ -1,7 +1,7 @@
 import type { Vek } from './pohadka.ts'
 
 export type Rezim = 'auto' | 'den' | 'noc'
-export interface Nastaveni { vek: Vek | null; pismo: number; radkovani: number; rezim: Rezim; navodSkryt: boolean }
+export interface Nastaveni { vek: Vek | null; pismo: number; radkovani: number; rezim: Rezim; navodSkryt: boolean; minutZvuku: number }
 /** Vše, co si pamatujeme o jedné pohádce. */
 export interface Stav {
   id: string
@@ -12,7 +12,7 @@ export interface Stav {
   prectena?: number
 }
 
-export const VYCHOZI: Nastaveni = { vek: null, pismo: 22, radkovani: 1.6, rezim: 'auto', navodSkryt: false }
+export const VYCHOZI: Nastaveni = { vek: null, pismo: 22, radkovani: 1.6, rezim: 'auto', navodSkryt: false, minutZvuku: 10 }
 
 let db: Promise<IDBDatabase> | undefined
 function otevri() {

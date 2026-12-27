@@ -7,6 +7,9 @@ const CESTY = {
   slunce: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5" /></>,
   lupa: <><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></>,
   fajfka: <path d="M5 13l4.500 4.500L19 7" />,
+  nota: <><path d="M9 18V6l11-2.500v12" /><circle cx="6.500" cy="18" r="2.500" /><circle cx="17.500" cy="15.500" r="2.500" /></>,
+  hrat: <path d="M8 5.500v13l10.500-6.500Z" />,
+  stop: <rect x="6.500" y="6.500" width="11" height="11" rx="1" />,
   sdilet: <path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2" />,
   pridat: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></>,
 }
