@@ -18,6 +18,7 @@ export function Nastaveni() {
       <section className="karta-text">
         <h2>Soukromí</h2>
         <p>Vše zůstává jen v tomto zařízení. Bez přihlášení, reklam a sledování.</p>
+        <p className="pozn">Verze aplikace: {__VERZE__}</p>
       </section>
     </main>
   )

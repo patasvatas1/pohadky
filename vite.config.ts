@@ -5,13 +5,16 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Relativní cesty: aplikace funguje na doméně i v podsložce (GitHub Pages).
 export default defineConfig({
   base: './',
+  define: {
+    __VERZE__: JSON.stringify(new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague', dateStyle: 'medium', timeStyle: 'short' })),
+  },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'script-defer',
+      injectRegister: false,
       includeAssets: ['apple-touch-icon.png', 'ikona.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
         name: 'Pohádky',
         short_name: 'Pohádky',

@@ -80,4 +80,6 @@ export function zastav() {
 export const usePrehravac = () =>
   useSyncExternalStore((f) => { posluchaci.add(f); return () => posluchaci.delete(f) }, () => stav)
 
+export const hrajeZvuk = () => stav.zvuk !== null
+
 export const cas = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
