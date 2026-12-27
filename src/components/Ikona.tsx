@@ -11,6 +11,7 @@ const CESTY = {
   hrat: <path d="M8 5.500v13l10.500-6.500Z" />,
   stop: <rect x="6.500" y="6.500" width="11" height="11" rx="1" />,
   vymenit: <path d="M4 9h14l-3.500-3.500M20 15H6l3.500 3.500" />,
+  hvezda: <path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800Z" />,
   sdilet: <path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2" />,
   pridat: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></>,
 }

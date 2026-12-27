@@ -79,3 +79,9 @@ export const OBRAZKY: Record<string, ReactNode> = {
 export function Obrazek({ jmeno }: { jmeno: string }) {
   return <svg className="obrazek" viewBox="0 0 170 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{OBRAZKY[jmeno]}</svg>
 }
+
+/** Odkud vodorovně vyříznout čtverec, aby byl na samolepce vidět hrdina. Bez záznamu se bere střed. */
+const VYREZ: Record<string, number> = { snecek: 4, klubicko: 8, drak: 4, slepicka: 14, orisek: 12, knoflik: 48, jehnatko: 38, vlacek: 24, kacatko: 24 }
+export function Samolepka({ jmeno }: { jmeno: string }) {
+  return <span className="samolepka"><svg className="obrazek" viewBox={`${VYREZ[jmeno] ?? 29} 0 112 112`} aria-hidden="true">{OBRAZKY[jmeno]}</svg></span>
+}

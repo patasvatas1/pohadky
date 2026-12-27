@@ -16,6 +16,8 @@ export interface Stav {
   misto?: { odstavec: number; podil: number; kdy: number }
   /** Kdy byla naposledy dočtena. */
   prectena?: number
+  /** Kolikrát byla dočtena. */
+  prectenoKrat?: number
 }
 
 export const VYCHOZI: Nastaveni = { vek: null, pismo: 22, radkovani: 1.6, rezim: 'auto', navodSkryt: false, minutZvuku: 10, pocetVecer: 4, zvukPoUsnuti: null, vecer: null }

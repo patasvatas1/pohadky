@@ -5,16 +5,19 @@ import { Panel } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
 import { useNezhasinat } from '../lib/displej.ts'
 import { minuty, POHADKY } from '../lib/knihovna.ts'
+import { hvezdicek, kolikrat, MEDAILE, slovoHvezdicek } from '../lib/odmeny.ts'
 import { hrajeZvuk, pust } from '../lib/prehravac.ts'
 import { dalsiMimo, vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import type { Pohadka } from '../lib/pohadka.ts'
+import { Samolepka } from '../components/Obrazek.tsx'
 import { Prubeh } from './Knihovna.tsx'
+import { Medaile } from './Odmeny.tsx'
 
 export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
   const { nastaveni: n, zmenNastaveni, stav, zmenStav } = useData()
   const s = stav(p.id)
   const [zacatek] = useState(() => s.misto)
-  const [puvodniPrecteni] = useState(() => s.prectena)
+  const [puvodne] = useState(() => ({ prectena: s.prectena, prectenoKrat: kolikrat(s) }))
   const [podil, setPodil] = useState(zacatek?.podil ?? 0)
   const [cast, setCast] = useState(0)
   const [textOtevreny, setText] = useState(false)
@@ -59,7 +62,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
         dokonceno.current = true
         clearTimeout(casovac.current)
         setDocteno(true)
-        zmenStav(p.id, { misto: undefined, prectena: Date.now() })
+        zmenStav(p.id, { misto: undefined, prectena: Date.now(), prectenoKrat: puvodne.prectenoKrat + 1 })
         return
       }
       clearTimeout(casovac.current)
@@ -81,7 +84,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
       ulozMisto()
       pripraveno.current = false
     }
-  }, [naOdstavec, p.id, ulozMisto, zmenStav])
+  }, [naOdstavec, p.id, puvodne, ulozMisto, zmenStav])
 
   // Změna písma nesmí ztratit místo v textu.
   useLayoutEffect(() => { if (pripraveno.current) naOdstavec() }, [n.pismo, n.radkovani, naOdstavec])
@@ -89,7 +92,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
   const jesteNe = () => {
     dokonceno.current = false
     setDocteno(false)
-    zmenStav(p.id, { prectena: puvodniPrecteni, misto: zacatek })
+    zmenStav(p.id, { ...puvodne, misto: zacatek })
     odstavec.current = zacatek?.odstavec ?? 0
     naOdstavec()
   }
@@ -112,6 +115,9 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
     location.hash = '#/spi'
   }
 
+  const hvezd = hvezdicek(stav)
+  const novaMedaile = MEDAILE.findIndex((m) => m.za === hvezd)
+
   let i = 0
   const zbyva = Math.round((1 - podil) * p.minut)
   return (
@@ -132,7 +138,13 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
           </section>
         ))}
         <div ref={konec} className="konec">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6A18 18 0 1 0 42 32A15 15 0 0 1 30 6Z" /></svg>
+          {docteno ? (
+            <a className="odmena" href="#/odmeny">
+              <span className="odmena-obrazky"><Samolepka jmeno={p.ikona} />{novaMedaile >= 0 && <Medaile i={novaMedaile} />}</span>
+              <strong>{novaMedaile >= 0 ? `Medaile ${MEDAILE[novaMedaile].nazev}!` : puvodne.prectenoKrat ? 'Další hvězdička!' : 'Nová samolepka!'}</strong>
+              <small><Ikona jmeno="hvezda" plna />Už máte {hvezd === 1 ? '1 hvězdičku' : slovoHvezdicek(hvezd)}</small>
+            </a>
+          ) : <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6A18 18 0 1 0 42 32A15 15 0 0 1 30 6Z" /></svg>}
           <h2>{dalsi ? 'Konec pohádky' : 'Dobrou noc'}</h2>
           {dalsi && <a className="hlavni dalsi" href={`#/cteni/${dalsi.id}`}><span>Další pohádka<small>{dalsi.nazev}, {minuty(dalsi.minut)}</small></span></a>}
           {navic && <button className="hlavni dalsi" onClick={pridej}><span>Přidat ještě jednu<small>{navic.nazev}, {minuty(navic.minut)}</small></span></button>}

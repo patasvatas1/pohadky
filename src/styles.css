@@ -180,3 +180,33 @@ article .pozn { font-size: 15px }
 .spi a, .spi button { width: 100%; max-width: 340px; min-height: 54px; display: grid; place-items: center; border: 1px solid #33241a; border-radius: 27px; font-size: 17px }
 .cip { min-width: 48px }
 .souhrn { margin-top: 4px }
+
+.samolepka { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; border: 5px solid #fff7e8; background: var(--karta); box-shadow: 0 2px 8px #3b2a2040 }
+.samolepka .obrazek { width: 100%; height: 100% }
+:root[data-rezim='noc'] .samolepka { border-color: #6b4c34 }
+:root[data-rezim='noc'] .medaile, :root[data-rezim='noc'] .nebe { filter: brightness(.72) sepia(.15) }
+.odmena { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: rozsvitit 1.2s ease-out }
+.odmena strong { font: 700 22px/1.15 Grandstander, 'Trebuchet MS', sans-serif; margin-top: 6px }
+.odmena small { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--tlumeny) }
+.odmena small .ikona { width: 20px; height: 20px; color: #e0a33c }
+.odmena-obrazky { display: flex; align-items: center; gap: 10px }
+.odmena .medaile { width: 104px; height: 104px }
+.odmena + h2 { font-size: 20px; margin: 4px 0 }
+@keyframes rozsvitit { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .odmena { animation: none } }
+
+.odmeny-nebe { padding-top: 0; overflow: hidden }
+.odmeny-nebe .nebe { display: block; width: calc(100% + 36px); height: 150px; margin: 0 -18px 16px }
+.odmeny-nebe h2 { margin-bottom: 4px }
+.nadpis-sekce { display: flex; justify-content: space-between; font-size: 21px; margin: 26px 2px 12px }
+.nadpis-sekce span { font: 400 16px/1.4 Literata, Georgia, serif; color: var(--tlumeny) }
+.medaile { display: block; width: 72px; height: 72px }
+.medaile.chybi { opacity: .3; filter: grayscale(1) }
+.medaile-rada, .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 18px 8px; text-align: center }
+.medaile-rada li, .album a { display: flex; flex-direction: column; align-items: center; gap: 3px }
+.medaile-rada strong, .album strong { font: 700 15px/1.2 Grandstander, 'Trebuchet MS', sans-serif; margin-top: 4px }
+.medaile-rada small, .album small { font-size: 13px; color: var(--tlumeny) }
+.album .samolepka { width: 92px; height: 92px }
+.album .chybi .samolepka { border: 3px dashed var(--linka); background: none; box-shadow: none; color: var(--linka) }
+.album .chybi .ikona { width: 34px; height: 34px }
+.album .chybi strong { color: var(--tlumeny) }
