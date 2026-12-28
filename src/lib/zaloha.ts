@@ -1,5 +1,6 @@
 import { POHADKY } from './knihovna.ts'
 import { nactiNahravku, ulozNahravku, type InfoNahravky, type Nastaveni, type Stav } from './uloziste.ts'
+import { VEKY, type Vek } from './pohadka.ts'
 import { ZVUKY } from './zvuky.ts'
 
 const VERZE = 1
@@ -61,7 +62,7 @@ export async function prectiZalohu(soubor: File): Promise<Zaloha> {
   }
   const z = objekt(d.nastaveni) ? d.nastaveni : {}
   const nastaveni: Partial<Nastaveni> = {}
-  if (z.vek === null || z.vek === '2-3' || z.vek === '4-5' || z.vek === '6-8') nastaveni.vek = z.vek
+  if (z.vek === null || VEKY.includes(z.vek as Vek)) nastaveni.vek = z.vek as Vek | null
   if (cislo(z.pismo)) nastaveni.pismo = Math.min(36, Math.max(18, z.pismo))
   if (z.radkovani === 1.4 || z.radkovani === 1.6 || z.radkovani === 1.9) nastaveni.radkovani = z.radkovani
   if (z.rezim === 'auto' || z.rezim === 'den' || z.rezim === 'noc') nastaveni.rezim = z.rezim

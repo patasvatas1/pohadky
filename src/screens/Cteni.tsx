@@ -4,7 +4,7 @@ import { NastaveniTextu, PrepinacNoci } from '../components/NastaveniTextu.tsx'
 import { Panel } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
 import { useNezhasinat } from '../lib/displej.ts'
-import { minuty, POHADKY } from '../lib/knihovna.ts'
+import { minuty, POHADKY, proNavrh } from '../lib/knihovna.ts'
 import { hvezdicek, kolikrat, MEDAILE, slovoHvezdicek } from '../lib/odmeny.ts'
 import { umiNahravat, useNahravani } from '../lib/nahravani.ts'
 import { cas, hrajeZvuk, pust, pustPohadky, usePrehravac, zastav } from '../lib/prehravac.ts'
@@ -118,7 +118,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
   const zbyvajici = vecer ? zbyvaVecer(vecer, stav).filter((id) => id !== p.id) : []
   // Další v pořadí, a když už za touto nic není, tak přeskočené před ní.
   const dalsi = POHADKY.find((x) => x.id === (zbyvajici.find((id) => vecer!.ids.indexOf(id) > poradi) ?? zbyvajici[0]))
-  const navic = vecer && !dalsi ? dalsiMimo(POHADKY.filter((x) => !n.vek || x.vek === n.vek), stav, vecer.ids) : undefined
+  const navic = vecer && !dalsi ? dalsiMimo(proNavrh(n.vek), stav, vecer.ids) : undefined
   const pridej = () => {
     zmenNastaveni({ vecer: { ...vecer!, ids: [...vecer!.ids, navic!.id] } })
     location.hash = `#/cteni/${navic!.id}`
@@ -139,12 +139,13 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
     <div className="cteni">
       <header className="cteni-hlavicka">
         <a className="kulate" href={vecer ? '#/vecer' : '#/'} aria-label={vecer ? 'Zpět na večerní čtení' : 'Zpět do knihovny'}><Ikona jmeno="zpet" /></a>
-        <span>{vecer && <b>Pohádka {poradi + 1} {vecer.ids.length < 5 ? 'ze' : 'z'} {vecer.ids.length}</b>}Část {cast + 1} {p.casti.length < 5 ? 'ze' : 'z'} {p.casti.length}</span>
+        <span>{vecer && <b>Pohádka {poradi + 1} {vecer.ids.length < 5 ? 'ze' : 'z'} {vecer.ids.length}</b>}{p.casti.length > 1 ? `Část ${cast + 1} ${p.casti.length < 5 ? 'ze' : 'z'} ${p.casti.length}` : !vecer && p.autor}</span>
         <button className="kulate pismena" aria-label="Písmo a barvy" onClick={() => setText(true)}>Aa</button>
         <PrepinacNoci />
       </header>
       <article ref={clanek} style={{ fontSize: n.pismo, lineHeight: n.radkovani }}>
         <h1>{p.nazev}</h1>
+        {p.autor && <p className="autor">{p.autor}</p>}
         {!drziDisplej && <p className="pozn">Displej může během čtení zhasnout. Pomůže novější iOS, nebo v telefonu Nastavení → Displej a jas → Uzamčení displeje.</p>}
         {umiNahravat() && !nahrava && (
           <div className="hlas">
@@ -156,7 +157,7 @@ export function Cteni({ pohadka: p }: { pohadka: Pohadka }) {
         {nahr.zprava && <p className="pozn" role="status">{nahr.zprava}</p>}
         {p.casti.map((c, ci) => (
           <section key={ci}>
-            <h2>{c.nadpis}</h2>
+            {c.nadpis && <h2>{c.nadpis}</h2>}
             {c.odstavce.map((o) => { const k = i++; return <p key={k} data-i={k} data-cast={ci}>{o}</p> })}
           </section>
         ))}

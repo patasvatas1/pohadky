@@ -3,7 +3,7 @@ import { Ikona } from '../components/Ikona.tsx'
 import { Obrazek } from '../components/Obrazek.tsx'
 import { Volby } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
-import { minuty, POHADKY, pocetPohadek } from '../lib/knihovna.ts'
+import { minuty, POHADKY, pocetPohadek, proNavrh } from '../lib/knihovna.ts'
 import { VEKY, VEK_POPIS, type Vek } from '../lib/pohadka.ts'
 import { cas, pustPohadky, usePrehravac, zastav } from '../lib/prehravac.ts'
 import { dalsiMimo, navrhniVecer, vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
@@ -13,11 +13,10 @@ import { ZVUKY, type ZvukId } from '../lib/zvuky.ts'
 export function Vecer() {
   const { nastaveni: n, zmenNastaveni, stav } = useData()
   const vecer = n.vecer && vecerPlati(n.vecer.kdy) ? n.vecer : null
-  const kandidati = (vek: Vek | null) => POHADKY.filter((p) => !vek || p.vek === vek)
   const [vyrazene, setVyrazene] = useState<string[]>([])
   const navrhni = (pocet: number, vek = n.vek) => {
     setVyrazene([])
-    zmenNastaveni({ pocetVecer: pocet, vek, vecer: { ids: navrhniVecer(kandidati(vek), stav, pocet), kdy: Date.now() } })
+    zmenNastaveni({ pocetVecer: pocet, vek, vecer: { ids: navrhniVecer(proNavrh(vek), stav, pocet), kdy: Date.now() } })
   }
   const seznam = (vecer?.ids ?? []).map((id) => POHADKY.find((p) => p.id === id)).filter((p) => !!p)
   const zbyva = vecer ? zbyvaVecer(vecer, stav) : []
@@ -34,7 +33,7 @@ export function Vecer() {
 
   const vymen = (id: string) => {
     // Napřed ty, které jsme dnes ještě nevyřadili; když dojdou, klidně znovu dokola.
-    const nova = dalsiMimo(kandidati(n.vek), stav, [...vecer.ids, ...vyrazene]) ?? dalsiMimo(kandidati(n.vek), stav, vecer.ids)
+    const nova = dalsiMimo(proNavrh(n.vek), stav, [...vecer.ids, ...vyrazene]) ?? dalsiMimo(proNavrh(n.vek), stav, vecer.ids)
     if (!nova) return
     setVyrazene((v) => [...v, id])
     zmenNastaveni({ vecer: { ...vecer, ids: vecer.ids.map((x) => (x === id ? nova.id : x)) } })
@@ -45,7 +44,7 @@ export function Vecer() {
     try { sessionStorage.removeItem('spi-odkud') } catch { /* nevadí */ }
     location.hash = '#/spi'
   }
-  const jeCoMenit = !!dalsiMimo(kandidati(n.vek), stav, vecer.ids)
+  const jeCoMenit = !!dalsiMimo(proNavrh(n.vek), stav, vecer.ids)
 
   return (
     <main className="stranka uzka">
