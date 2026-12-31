@@ -16,8 +16,8 @@ export default defineConfig({
       includeAssets: ['apple-touch-icon.png', 'ikona.svg'],
       workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
       manifest: {
-        name: 'Pohádky',
-        short_name: 'Pohádky',
+        name: 'HyňoLand',
+        short_name: 'HyňoLand',
         description: 'Pohádky na dobrou noc, které čte dospělý dětem.',
         lang: 'cs',
         start_url: './',

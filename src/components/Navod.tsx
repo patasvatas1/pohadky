@@ -15,7 +15,7 @@ export function KrokyInstalace() {
 }
 export function Navod({ zavri }: { zavri: () => void }) {
   return (
-    <Panel nadpis="Dejte si Pohádky na plochu" zavri={zavri}>
+    <Panel nadpis="Dejte si HyňoLand na plochu" zavri={zavri}>
       <KrokyInstalace />
       <button className="hlavni" onClick={zavri}>Rozumím</button>
     </Panel>

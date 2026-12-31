@@ -56,7 +56,7 @@ export function Knihovna() {
 
   return (
     <main className="stranka">
-      <header className="hlavicka"><h1>Pohádky</h1><PrepinacNoci /></header>
+      <header className="hlavicka"><h1>HyňoLand</h1><PrepinacNoci /></header>
       <div className="uvod">
         {rozectena && <Pokracovat p={rozectena} podil={stav(rozectena.id).misto!.podil} />}
         <a className="hlavni" href="#/vecer"><Ikona jmeno="mesic" />{vecerZacal ? `Večerní čtení, zbývá ${zbyvaDnes}` : 'Večerní čtení'}</a>
