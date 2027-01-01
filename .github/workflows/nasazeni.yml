@@ -20,10 +20,6 @@ jobs:
       - run: npm ci
       - run: npm run kontrola
       - run: npm run build
-      # Zašifrovaná knížka není v gitu, leží jako příloha vydání „kniha“. Když chybí, nasazení skončí a zůstane poslední web.
-      - run: gh release download kniha --repo "$GITHUB_REPOSITORY" --pattern kniha.json --dir dist
-        env:
-          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

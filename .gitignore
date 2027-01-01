@@ -1,7 +1,6 @@
 node_modules
 dist
 .DS_Store
-# Soukromá knížka a její heslo sem nesmí.
+# Nezašifrovaná knížka a heslo sem nesmí. Zašifrovaná je v public/kniha.json.
 povidej-pohadku*
 *heslo*.txt
-kniha*.json

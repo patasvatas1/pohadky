@@ -4,7 +4,7 @@ import { proved } from './uloziste.ts'
 
 /**
  * Soukromé pohádky za heslem. Na webu leží jen zašifrované (AES-GCM), klíč vzniká z hesla až v telefonu.
- * Soubor kniha.json vytváří scripts/zasifruj-knihu.ts a v repozitáři není.
+ * Soubor public/kniha.json vytváří scripts/zasifruj-knihu.ts.
  */
 export interface Balicek { verze: string; sul: string; kol: number; iv: string; data: string }
 interface Ulozeno { verze: string; texty: Record<string, string> }

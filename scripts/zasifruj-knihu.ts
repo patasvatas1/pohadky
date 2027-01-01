@@ -1,5 +1,5 @@
 // Zašifruje soukromé pohádky: node --experimental-strip-types scripts/zasifruj-knihu.ts <složka s .md> <soubor s heslem> <výstup kniha.json>
-// Složka, heslo ani výstup nepatří do gitu.
+// Složka ani heslo nepatří do gitu, výstup je public/kniha.json.
 import { createCipheriv, pbkdf2Sync, randomBytes } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
