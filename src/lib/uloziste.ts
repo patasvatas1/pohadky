@@ -43,7 +43,7 @@ function otevri() {
   }))
 }
 
-async function proved<T>(sklad: string, rezim: IDBTransactionMode, akce: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+export async function proved<T>(sklad: string, rezim: IDBTransactionMode, akce: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const d = await otevri()
   return new Promise((ok, chyba) => {
     const t = d.transaction(sklad, rezim)

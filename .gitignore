@@ -1,3 +1,7 @@
 node_modules
 dist
 .DS_Store
+# Soukromá knížka a její heslo sem nesmí.
+povidej-pohadku*
+*heslo*.txt
+kniha*.json

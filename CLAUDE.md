@@ -25,6 +25,12 @@ Možná vylepšení, zatím neschválená: uspávací pohádky, které jdou čí
 ## Převzaté pohádky
 Erbenovy pohádky z PDF v aplikaci byly a uživatel je nechal smazat, přišly mu divné. Znovu je nepřidávat, psát vlastní.
 
+## Soukromé pohádky za heslem
+- Aplikace začíná obrazovkou s heslem. Pohádky z knížky (jen text, bez ilustrací) jsou na webu jen zašifrované v `kniha.json`, klíč se odvodí z hesla v telefonu. Viz `src/lib/kniha.ts`.
+- `kniha.json` není v gitu. Je to příloha vydání `kniha` na GitHubu a nasazení ji přidá do `dist`. Vytváří ji `scripts/zasifruj-knihu.ts` ze složky s Markdownem.
+- Nikdy do repozitáře, sestavení ani do issue nedávat nezašifrovaný text knížky, její strany ani heslo. Repozitář i web jsou veřejné.
+- Heslo musí být dlouhé a náhodné, šifrovaný soubor si může stáhnout kdokoli. Ostatní pohádky v repozitáři šifrované nejsou.
+
 ## Příkazy a nasazení
 - `npm install`, `npm run dev`, `npm run kontrola` (slova, metadata, ilustrace), `npm run build`.
 - Push do `main` spustí kontrolu, sestavení a nasazení na GitHub Pages. Pak ověřit stav běhu a živý web. V Nastavení aplikace je vidět verze (čas sestavení).

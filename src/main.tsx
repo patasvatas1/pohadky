@@ -4,9 +4,10 @@ import './styles.css'
 import { App } from './App.tsx'
 import { hlidejAktualizace } from './lib/aktualizace.ts'
 import { DataProvider } from './lib/data.tsx'
+import { Brana } from './screens/Brana.tsx'
 
 hlidejAktualizace()
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><DataProvider><App /></DataProvider></StrictMode>,
+  <StrictMode><Brana><DataProvider><App /></DataProvider></Brana></StrictMode>,
 )
