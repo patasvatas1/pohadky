@@ -4,7 +4,7 @@ import { PrepinacNoci } from '../components/NastaveniTextu.tsx'
 import { Obrazek } from '../components/Obrazek.tsx'
 import { Panel, Volby } from '../components/Panel.tsx'
 import { useData } from '../lib/data.tsx'
-import { filtruj, minuty, POHADKY, proNavrh, vyberNahodne, type Filtr } from '../lib/knihovna.ts'
+import { filtruj, minuty, POHADKY, vyberNahodne, type Filtr } from '../lib/knihovna.ts'
 import { vecerPlati, zbyvaVecer } from '../lib/vecer.ts'
 import { DELKA_POPIS, DELKY, TEMATA, VEKY, VEK_POPIS, type Delka, type Pohadka, type Tema, type Vek } from '../lib/pohadka.ts'
 
@@ -34,7 +34,7 @@ export function Knihovna() {
   const oblibena = (id: string) => !!stav(id).oblibena
   const prectena = (id: string) => !!stav(id).prectena
   const seznam = filtruj(POHADKY, f, oblibena)
-  const kLosovani = proNavrh(f.vek).filter((p) => (!f.delka || p.delka === f.delka))
+  const kLosovani = POHADKY.filter((p) => (!f.vek || p.vek === f.vek) && (!f.delka || p.delka === f.delka))
   const vylosovana = POHADKY.find((p) => p.id === nabidnute[nabidnute.length - 1])
 
   const rozectena = useMemo(() => POHADKY.filter((p) => stav(p.id).misto)

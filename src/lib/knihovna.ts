@@ -13,14 +13,11 @@ export interface Filtr { hledat: string; vek: Vek | null; delka: Delka | null; t
 export function filtruj(pohadky: Pohadka[], f: Filtr, oblibene: (id: string) => boolean): Pohadka[] {
   const slova = bezDiakritiky(f.hledat).split(/\s+/).filter(Boolean)
   return pohadky.filter((p) => {
-    const text = bezDiakritiky(`${p.nazev} ${p.anotace} ${p.tema} ${p.autor ?? ''}`)
+    const text = bezDiakritiky(`${p.nazev} ${p.anotace} ${p.tema}`)
     return (!f.vek || p.vek === f.vek) && (!f.delka || p.delka === f.delka) && (!f.tema || p.tema === f.tema) &&
       (!f.jenOblibene || oblibene(p.id)) && slova.every((s) => text.includes(s))
   })
 }
-
-/** Z čeho aplikace sama navrhuje. Pohádky od 9 let bývají drsné, proto jen když je ten věk vybraný. */
-export const proNavrh = (vek: Vek | null) => POHADKY.filter((p) => (vek ? p.vek === vek : p.vek !== '9+'))
 
 /** Náhodná pohádka podle věku a délky, přednostně nepřečtená a taková, která se ještě nenabízela. */
 export function vyberNahodne(kandidati: Pohadka[], prectena: (id: string) => boolean, nabidnute: string[]): Pohadka | null {

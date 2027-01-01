@@ -73,35 +73,6 @@ Stav: `[ ]` čeká na napsání, `[x]` hotovo (napsáno a zkontrolován rozsah i
 | [ ] | 49 | Vlak, který zapadl sněhem | roční období | Cestující uvíznou na malém nádraží v závěji a z cizích lidí se během jediného večera stanou přátelé. |
 | [ ] | 50 | Rybář snů | usínání | Šimon potká na střeše rybáře, který loví sny, a pomůže mu spravit síť, aby se žádný sen neztratil. |
 
-## Od 9 let: Karel Jaromír Erben
-
-Převzaté pohádky, text není vázán autorskými právy. Zdroj: Erben, Pohádky (výbor, Jan Hladký, 1920), digitalizace Městská knihovna v Praze, 2011. Obsah beze změny, opraveny jen chyby digitalizace, text rozdělen na kratší odstavce. Témata v tabulce níže platí jen pro původní pohádky.
-
-| Stav | Č. | Název | Téma | O čem je |
-|---|---|---|---|---|
-| [x] | 51 | Zlatovláska | kouzla | Jiřík ochutná kouzelnou rybu, porozumí řeči zvířat a vydá se hledat pannu se zlatými vlasy. |
-| [x] | 52 | Dlouhý, Široký a Bystrozraký | přátelství | Královic jde vysvobodit pannu ze železného zámku a pomáhají mu tři neobyčejní tovaryši. |
-| [x] | 53 | Tři zlaté vlasy Děda-Vševěda | odvaha | Plaváček musí přinést tři zlaté vlasy a cestou slíbí, že zjistí odpověď na tři otázky. |
-| [x] | 54 | Jezinky | les | Janeček pase dědouškovy kozy a potká v lese Jezinky, kterým se nedá věřit. |
-| [x] | 55 | Červená Karkulka | les | Známá pohádka o děvčátku, babičce a vlkovi ve starém českém znění. |
-| [x] | 56 | Obuchu, hýbej se! | kouzla | Švec dostane beránka, ze kterého padají dukáty, jenže u kmotry v hospodě o něj přijde. |
-| [x] | 57 | O hloupém vlkovi | zvířátka | Vlkovi se zdá o dobré svačině, ale každé zvíře, které potká, je chytřejší než on. |
-| [x] | 58 | O hloupém Peciválovi | kouzla | Líný Pecivál pustí štiku zpátky do řeky a od té doby se splní všechno, co si řekne. |
-| [x] | 59 | Bůh ví, čím člověka trestati | přátelství | Hospodář se snaží vrátit pocestnému ztracené peníze, ale ty se k němu nechtějí dostat. |
-| [x] | 60 | Dobré děti | rodina | Tři synové ukryjí starého otce a jeho rada zachrání v době hladu celou zemi. |
-| [x] | 61 | Čert a Cigán | odvaha | Starý Cigán slouží u Čerta a pokaždé ho přelstí, i když je mnohem slabší. |
-| [x] | 62 | Špalíček | rodina | Ze špalíčku v kolébce se stane chlapec Ivánek, na kterého si počíhá zlá vědma. |
-| [x] | 63 | Štěstí a neštěstí | rodina | Chudý člověk potká dvě panny a zjistí, že dva groše mohou být víc než třicet rublů. |
-| [x] | 64 | Pohádka o bídě jednooké | odvaha | Kovář nikdy neviděl Bídu, a tak se ji vydá hledat. Neměl to dělat. |
-| [x] | 65 | Lipka | kouzla | Začarovaná lipka plní chalupníkovi jedno přání za druhým, dokud nechce příliš mnoho. |
-| [x] | 66 | O Ivanovi hlupci | odvaha | Nejmladší bratr hlídá u otcova hrobu a dostane za to tři kouzelné koně. |
-| [x] | 67 | Ilja Muromec a Slavík loupežník | odvaha | Bohatýr Ilja jede do Kyjeva cestou, kterou třicet let hlídá strašlivý Slavík loupežník. |
-| [x] | 68 | Sněhurka | roční období | Ivan s Marií si uplácají děvčátko ze sněhu a ono ožije. |
-| [x] | 69 | O žabce královně | kouzla | Ivan bohatýr si musí vzít žabku, která umí víc než všechny ostatní nevěsty. |
-| [x] | 70 | O třech královicích | odvaha | Nejmladší královic jede za třikrát devět zemí pro živou vodu a jablka mládí. |
-| [x] | 71 | Kurent a člověk | kouzla | Kurent a člověk se přou, komu patří svět, a co nezmůže síla, zkusí lest. |
-| [x] | 72 | Hadí koruna | kouzla | Děvčátko se dělí o mléko s hadem a dostane za to korunu, která plní přání. |
-
 ## Témata
 
 | Téma | 2–3 roky | 4–5 let | 6–8 let | Celkem |

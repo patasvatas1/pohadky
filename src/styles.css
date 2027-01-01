@@ -234,7 +234,3 @@ article .pozn { font-size: 15px }
 .zaloha label:focus-within { outline: 3px solid var(--akcent); outline-offset: 2px }
 .zaloha > p[role='status'] { margin-top: 14px }
 .panel .pozn { margin-top: 10px }
-
-.cteni .autor { margin: 6px 0 0; font-size: 16px; color: var(--tlumeny) }
-.cteni section p { white-space: pre-line }
-.cteni section > p:first-child { margin-top: 22px }

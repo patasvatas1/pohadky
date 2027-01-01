@@ -1,4 +1,5 @@
-import type { Vek } from './pohadka.ts'
+import { POHADKY } from './knihovna.ts'
+import { VEKY, type Vek } from './pohadka.ts'
 import type { ZvukId } from './zvuky.ts'
 
 export type Rezim = 'auto' | 'den' | 'noc'
@@ -57,7 +58,14 @@ export async function nactiVse(): Promise<{ nastaveni: Nastaveni; stavy: Record<
     proved<Partial<Nastaveni> | undefined>('nastaveni', 'readonly', (x) => x.get('vse')),
     proved<Stav[]>('stavy', 'readonly', (x) => x.getAll()),
   ])
-  return { nastaveni: { ...VYCHOZI, ...n }, stavy: Object.fromEntries(s.map((x) => [x.id, x])) }
+  const nastaveni = { ...VYCHOZI, ...n }
+  // Věk nebo pohádka, které už v aplikaci nejsou, by nechaly prázdnou knihovnu nebo večer.
+  if (nastaveni.vek && !VEKY.includes(nastaveni.vek)) nastaveni.vek = null
+  if (nastaveni.vecer) {
+    const ids = nastaveni.vecer.ids.filter((id) => POHADKY.some((p) => p.id === id))
+    nastaveni.vecer = ids.length ? { ...nastaveni.vecer, ids } : null
+  }
+  return { nastaveni, stavy: Object.fromEntries(s.map((x) => [x.id, x])) }
 }
 export const ulozNastaveni = (n: Nastaveni) => proved('nastaveni', 'readwrite', (x) => x.put(n, 'vse'))
 export const ulozStav = (s: Stav) => proved('stavy', 'readwrite', (x) => x.put(s))

@@ -22,10 +22,8 @@ Možná vylepšení, zatím neschválená: uspávací pohádky, které jdou čí
 - České uvozovky „…“, jen prostý text (bez kurzívy a tučného).
 - Každá pohádka má vlastní SVG v `src/components/Obrazek.tsx` (plátno 170 × 112, klíč = `ikona`, zápis `  klic: <>`). Hlavní postavu nedávat vpravo nahoru, je tam srdíčko. Výřez pro samolepku se ladí v `VYREZ`.
 
-## Převzaté pohádky (č. 51–72, Od 9 let)
-- Erben je volné dílo. Obsah neupravovat, uživatel ho chce v původním znění. V hlavičce mají navíc `autor`, nemají části ani nadpisy.
-- Bývají drsné. Aplikace je proto sama navrhuje (večer, losování) jen při zvoleném věku „Od 9 let“ (`proNavrh`).
-- Další převzaté texty přidávat jen tehdy, když u nich autorská práva prokazatelně vypršela.
+## Převzaté pohádky
+Erbenovy pohádky z PDF v aplikaci byly a uživatel je nechal smazat, přišly mu divné. Znovu je nepřidávat, psát vlastní.
 
 ## Příkazy a nasazení
 - `npm install`, `npm run dev`, `npm run kontrola` (slova, metadata, ilustrace), `npm run build`.
